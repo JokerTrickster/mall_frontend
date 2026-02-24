@@ -12,7 +12,7 @@ export default function StickyBottomBar({ result, phoneId }: Props) {
 
   return (
     <div className="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 shadow-[0_-4px_12px_rgba(0,0,0,0.08)] z-40">
-      <div className="max-w-lg mx-auto px-4 py-3">
+      <div className="max-w-6xl mx-auto px-4 lg:px-8 py-3">
         <div className="flex items-center justify-between mb-2">
           <div className="flex items-center gap-2 text-sm">
             <span className="text-gray-500">A 월할부금</span>

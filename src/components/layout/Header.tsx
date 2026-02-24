@@ -13,7 +13,7 @@ export default function Header() {
 
   return (
     <header className="sticky top-0 z-50 bg-white border-b border-border">
-      <div className="max-w-lg mx-auto px-4 h-14 flex items-center justify-between">
+      <div className="max-w-6xl mx-auto px-4 lg:px-8 h-14 flex items-center justify-between">
         <Link to="/" className="text-xl font-bold text-primary">
           폰마트
         </Link>
@@ -51,7 +51,7 @@ export default function Header() {
 
       {menuOpen && (
         <div className="md:hidden border-t border-border bg-white">
-          <nav className="max-w-lg mx-auto px-4 py-3 flex flex-col gap-1">
+          <nav className="max-w-6xl mx-auto px-4 lg:px-8 py-3 flex flex-col gap-1">
             {navItems.map((item) => (
               <Link
                 key={item.label}

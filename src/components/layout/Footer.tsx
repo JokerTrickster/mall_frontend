@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 export default function Footer() {
   return (
     <footer className="bg-gray-900 text-gray-400 text-xs mt-auto">
-      <div className="max-w-lg mx-auto px-4 py-8 space-y-6">
+      <div className="max-w-6xl mx-auto px-4 lg:px-8 py-8 space-y-6">
         <div className="flex items-center gap-4">
           <Link to="/" className="text-white text-base font-bold">
             폰마트

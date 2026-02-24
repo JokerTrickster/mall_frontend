@@ -32,9 +32,9 @@ export default function ProductListPage() {
   }
 
   return (
-    <div className="max-w-lg mx-auto">
+    <div className="max-w-6xl mx-auto">
       {/* Category Filter */}
-      <div className="px-4 pt-4 pb-2">
+      <div className="px-4 lg:px-8 pt-6 pb-2">
         <div className="flex gap-2">
           {categories.map((cat) => (
             <button
@@ -53,7 +53,7 @@ export default function ProductListPage() {
       </div>
 
       {/* Carrier Filter */}
-      <div className="px-4 pb-4">
+      <div className="px-4 lg:px-8 pb-4">
         <div className="flex gap-2">
           {carriers.map((c) => (
             <button
@@ -72,13 +72,13 @@ export default function ProductListPage() {
       </div>
 
       {/* Product Grid */}
-      <div className="px-4 pb-8">
+      <div className="px-4 lg:px-8 pb-8">
         {filteredPhones.length === 0 ? (
           <div className="py-20 text-center text-gray-400 text-sm">
             해당 조건의 상품이 없습니다.
           </div>
         ) : (
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
             {filteredPhones.map((phone) => (
               <ProductCard key={phone.id} phone={phone} carrierId={currentCarrier} />
             ))}

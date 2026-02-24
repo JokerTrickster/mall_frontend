@@ -32,7 +32,7 @@ export default function OrderPage() {
 
   if (!phone || !plan) {
     return (
-      <div className="max-w-lg mx-auto px-4 py-20 text-center">
+      <div className="max-w-2xl mx-auto px-4 lg:px-8 py-20 text-center">
         <p className="text-gray-500">선택된 상품이 없습니다.</p>
         <button onClick={() => navigate('/')} className="mt-4 text-primary font-medium text-sm">
           홈으로 돌아가기
@@ -72,7 +72,7 @@ export default function OrderPage() {
 
   if (submitted) {
     return (
-      <div className="max-w-lg mx-auto px-4 py-20 text-center">
+      <div className="max-w-2xl mx-auto px-4 lg:px-8 py-20 text-center">
         <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
           <svg className="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
@@ -99,7 +99,7 @@ export default function OrderPage() {
   }
 
   return (
-    <div className="max-w-lg mx-auto px-4 py-6 pb-8">
+    <div className="max-w-2xl mx-auto px-4 lg:px-8 py-6 pb-8">
       <h1 className="text-xl font-bold text-secondary mb-6">주문 신청</h1>
 
       {/* Order Summary */}

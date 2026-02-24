@@ -46,7 +46,7 @@ export default function ProductDetailPage() {
 
   if (!phone) {
     return (
-      <div className="max-w-lg mx-auto px-4 py-20 text-center">
+      <div className="max-w-6xl mx-auto px-4 py-20 text-center">
         <p className="text-gray-500">상품을 찾을 수 없습니다.</p>
         <button onClick={() => navigate('/')} className="mt-4 text-primary font-medium text-sm">
           홈으로 돌아가기
@@ -77,166 +77,209 @@ export default function ProductDetailPage() {
   })
 
   return (
-    <div className="max-w-lg mx-auto pb-36">
-      {/* Product Header */}
-      <div className="px-4 pt-6 pb-4">
-        <div className="flex items-center gap-2 mb-2">
-          {phone.badges.map((badge) => (
-            <span
-              key={badge}
-              className={`text-[10px] font-bold px-2 py-0.5 rounded ${
-                badge === 'HOT'
-                  ? 'bg-red-100 text-red-600'
-                  : badge === 'NEW'
-                    ? 'bg-blue-100 text-blue-600'
-                    : 'bg-gray-100 text-gray-600'
-              }`}
+    <div className="max-w-6xl mx-auto pb-36 lg:pb-8">
+      <div className="lg:grid lg:grid-cols-2 lg:gap-10 lg:px-8 lg:pt-8">
+        {/* Left Column: Image + Basic Info */}
+        <div className="lg:sticky lg:top-20 lg:self-start">
+          {/* Product Header */}
+          <div className="px-4 lg:px-0 pt-6 lg:pt-0 pb-4">
+            <div className="flex items-center gap-2 mb-2">
+              {phone.badges.map((badge) => (
+                <span
+                  key={badge}
+                  className={`text-[10px] font-bold px-2 py-0.5 rounded ${
+                    badge === 'HOT'
+                      ? 'bg-red-100 text-red-600'
+                      : badge === 'NEW'
+                        ? 'bg-blue-100 text-blue-600'
+                        : 'bg-gray-100 text-gray-600'
+                  }`}
+                >
+                  {badge}
+                </span>
+              ))}
+            </div>
+            <h1 className="text-2xl font-bold text-secondary">{phone.name}</h1>
+            <p className="text-sm text-primary font-medium mt-1">{phone.promotionText}</p>
+          </div>
+
+          {/* Phone Image Placeholder */}
+          <div className="mx-4 lg:mx-0 bg-gradient-to-br from-gray-50 to-gray-100 rounded-2xl h-64 lg:h-80 flex items-center justify-center mb-6">
+            <div className="text-center">
+              <div className="w-24 h-40 mx-auto bg-gray-200 rounded-3xl border-4 border-gray-300 flex items-center justify-center">
+                <div className="w-16 h-32 bg-gray-100 rounded-2xl" />
+              </div>
+              <p className="text-xs text-gray-400 mt-2">{phone.colors[store.colorIndex]?.name}</p>
+            </div>
+          </div>
+
+          {/* Color & Storage on desktop */}
+          <div className="hidden lg:block space-y-4 mb-6">
+            <ColorSelector
+              colors={phone.colors}
+              selectedIndex={store.colorIndex}
+              onSelect={store.setColorIndex}
+            />
+            <StorageSelector
+              options={phone.storageOptions}
+              selectedIndex={store.storageIndex}
+              onSelect={store.setStorageIndex}
+            />
+          </div>
+
+          {/* Price info box - desktop */}
+          <div className="hidden lg:block bg-gray-50 rounded-xl p-4 text-center">
+            <p className="text-xs text-gray-400">출고가 기준</p>
+            <p className="text-lg font-bold">{formatPrice(retailPrice)}원</p>
+            <p className="text-xs text-primary font-medium mt-1">
+              최대 {formatPrice(subsidyTotal > commitmentTotal ? subsidyTotal : commitmentTotal)}원 할인
+            </p>
+          </div>
+        </div>
+
+        {/* Right Column: Selection Options */}
+        <div className="px-4 lg:px-0 space-y-6">
+          {/* Color & Storage on mobile */}
+          <div className="lg:hidden space-y-6">
+            <ColorSelector
+              colors={phone.colors}
+              selectedIndex={store.colorIndex}
+              onSelect={store.setColorIndex}
+            />
+            <StorageSelector
+              options={phone.storageOptions}
+              selectedIndex={store.storageIndex}
+              onSelect={store.setStorageIndex}
+            />
+          </div>
+
+          <div className="border-t border-gray-100 pt-6">
+            <CarrierTabs selected={store.carrierId} onSelect={store.setCarrierId} />
+          </div>
+
+          <SubscriptionTypeSelector
+            subscriptionType={store.subscriptionType}
+            onTypeChange={store.setSubscriptionType}
+            previousCarrier={store.previousCarrier}
+            onPreviousCarrierChange={store.setPreviousCarrier}
+            currentCarrier={store.carrierId}
+          />
+
+          <div className="border-t border-gray-100 pt-6">
+            <PlanSelector
+              plans={carrierPlans}
+              selectedPlanId={store.planId}
+              onSelect={store.setPlanId}
+            />
+          </div>
+
+          <div className="border-t border-gray-100 pt-6">
+            <DiscountMethodSelector
+              selected={store.discountMethod}
+              onSelect={store.setDiscountMethod}
+              subsidyTotal={subsidyTotal}
+              commitmentTotal={commitmentTotal}
+            />
+          </div>
+
+          <InstallmentSelector months={store.installmentMonths} onSelect={store.setInstallmentMonths} />
+
+          {/* Internet+TV Bundle */}
+          <div className="space-y-2">
+            <label className="text-sm font-medium text-gray-500">인터넷+TV</label>
+            <div className="flex gap-2">
+              <button className="flex-1 py-2.5 rounded-lg text-sm font-medium border border-primary bg-primary/5 text-primary">
+                신청안함
+              </button>
+              <button className="flex-1 py-2.5 rounded-lg text-sm font-medium border border-gray-300 text-secondary hover:border-gray-400">
+                상담신청
+              </button>
+            </div>
+          </div>
+
+          {/* Additional Discounts */}
+          <div className="space-y-2">
+            <label className="text-sm font-medium text-gray-500">추가할인</label>
+            <div className="flex gap-3">
+              <label className="flex items-center gap-2 text-sm">
+                <input
+                  type="checkbox"
+                  checked={store.cardDiscount}
+                  onChange={(e) => store.setCardDiscount(e.target.checked)}
+                  className="w-4 h-4 rounded border-gray-300 text-primary focus:ring-primary"
+                />
+                카드할인
+              </label>
+              <label className="flex items-center gap-2 text-sm">
+                <input
+                  type="checkbox"
+                  checked={store.bundleDiscount}
+                  onChange={(e) => store.setBundleDiscount(e.target.checked)}
+                  className="w-4 h-4 rounded border-gray-300 text-primary focus:ring-primary"
+                />
+                결합할인
+              </label>
+            </div>
+          </div>
+
+          {/* Price Summary */}
+          <div className="border-t border-gray-100 pt-6">
+            <PriceSummary
+              result={priceResult}
+              discountMethod={store.discountMethod}
+              planName={selectedPlan.name}
+              installmentMonths={store.installmentMonths}
+            />
+          </div>
+
+          {/* Desktop: Order Button */}
+          <div className="hidden lg:block pt-4">
+            <button
+              onClick={() => navigate(`/order?phone=${phone.id}`)}
+              className="w-full bg-primary hover:bg-primary-dark text-white font-bold py-4 rounded-xl transition-colors text-base"
             >
-              {badge}
-            </span>
-          ))}
-        </div>
-        <h1 className="text-2xl font-bold text-secondary">{phone.name}</h1>
-        <p className="text-sm text-primary font-medium mt-1">{phone.promotionText}</p>
-      </div>
-
-      {/* Phone Image Placeholder */}
-      <div className="mx-4 bg-gradient-to-br from-gray-50 to-gray-100 rounded-2xl h-64 flex items-center justify-center mb-6">
-        <div className="text-center">
-          <div className="w-24 h-40 mx-auto bg-gray-200 rounded-3xl border-4 border-gray-300 flex items-center justify-center">
-            <div className="w-16 h-32 bg-gray-100 rounded-2xl" />
-          </div>
-          <p className="text-xs text-gray-400 mt-2">{phone.colors[store.colorIndex]?.name}</p>
-        </div>
-      </div>
-
-      {/* Selection Section */}
-      <div className="px-4 space-y-6">
-        <ColorSelector
-          colors={phone.colors}
-          selectedIndex={store.colorIndex}
-          onSelect={store.setColorIndex}
-        />
-
-        <StorageSelector
-          options={phone.storageOptions}
-          selectedIndex={store.storageIndex}
-          onSelect={store.setStorageIndex}
-        />
-
-        <div className="border-t border-gray-100 pt-6">
-          <CarrierTabs selected={store.carrierId} onSelect={store.setCarrierId} />
-        </div>
-
-        <SubscriptionTypeSelector
-          subscriptionType={store.subscriptionType}
-          onTypeChange={store.setSubscriptionType}
-          previousCarrier={store.previousCarrier}
-          onPreviousCarrierChange={store.setPreviousCarrier}
-          currentCarrier={store.carrierId}
-        />
-
-        <div className="border-t border-gray-100 pt-6">
-          <PlanSelector
-            plans={carrierPlans}
-            selectedPlanId={store.planId}
-            onSelect={store.setPlanId}
-          />
-        </div>
-
-        <div className="border-t border-gray-100 pt-6">
-          <DiscountMethodSelector
-            selected={store.discountMethod}
-            onSelect={store.setDiscountMethod}
-            subsidyTotal={subsidyTotal}
-            commitmentTotal={commitmentTotal}
-          />
-        </div>
-
-        <InstallmentSelector months={store.installmentMonths} onSelect={store.setInstallmentMonths} />
-
-        {/* Internet+TV Bundle */}
-        <div className="space-y-2">
-          <label className="text-sm font-medium text-gray-500">인터넷+TV</label>
-          <div className="flex gap-2">
-            <button className="flex-1 py-2.5 rounded-lg text-sm font-medium border border-primary bg-primary/5 text-primary">
-              신청안함
-            </button>
-            <button className="flex-1 py-2.5 rounded-lg text-sm font-medium border border-gray-300 text-secondary hover:border-gray-400">
-              상담신청
+              주문 신청하기
             </button>
           </div>
-        </div>
 
-        {/* Additional Discounts */}
-        <div className="space-y-2">
-          <label className="text-sm font-medium text-gray-500">추가할인</label>
-          <div className="flex gap-3">
-            <label className="flex items-center gap-2 text-sm">
-              <input
-                type="checkbox"
-                checked={store.cardDiscount}
-                onChange={(e) => store.setCardDiscount(e.target.checked)}
-                className="w-4 h-4 rounded border-gray-300 text-primary focus:ring-primary"
-              />
-              카드할인
-            </label>
-            <label className="flex items-center gap-2 text-sm">
-              <input
-                type="checkbox"
-                checked={store.bundleDiscount}
-                onChange={(e) => store.setBundleDiscount(e.target.checked)}
-                className="w-4 h-4 rounded border-gray-300 text-primary focus:ring-primary"
-              />
-              결합할인
-            </label>
+          {/* Info Tabs */}
+          <div className="border-t border-gray-100 pt-6">
+            <InfoTabs />
           </div>
-        </div>
 
-        {/* Price Summary */}
-        <div className="border-t border-gray-100 pt-6">
-          <PriceSummary
-            result={priceResult}
-            discountMethod={store.discountMethod}
-            planName={selectedPlan.name}
-            installmentMonths={store.installmentMonths}
-          />
-        </div>
-
-        {/* Info Tabs */}
-        <div className="border-t border-gray-100 pt-6">
-          <InfoTabs />
-        </div>
-
-        {/* Notice & FAQ */}
-        <div className="grid grid-cols-2 gap-4 pt-4">
-          <div>
-            <h3 className="text-sm font-bold mb-2">공지사항</h3>
-            <ul className="space-y-1">
-              <li className="text-xs text-gray-500 truncate">사전예약 긴급 공지</li>
-              <li className="text-xs text-gray-500 truncate">신청 완료 상태 안내</li>
-            </ul>
+          {/* Notice & FAQ */}
+          <div className="grid grid-cols-2 gap-4 pt-4">
+            <div>
+              <h3 className="text-sm font-bold mb-2">공지사항</h3>
+              <ul className="space-y-1">
+                <li className="text-xs text-gray-500 truncate">사전예약 긴급 공지</li>
+                <li className="text-xs text-gray-500 truncate">신청 완료 상태 안내</li>
+              </ul>
+            </div>
+            <div>
+              <h3 className="text-sm font-bold mb-2">FAQ</h3>
+              <ul className="space-y-1">
+                <li className="text-xs text-gray-500 truncate">새 유심이 꼭 필요한가요?</li>
+                <li className="text-xs text-gray-500 truncate">단말기 불량 시 교환 환불</li>
+              </ul>
+            </div>
           </div>
-          <div>
-            <h3 className="text-sm font-bold mb-2">FAQ</h3>
-            <ul className="space-y-1">
-              <li className="text-xs text-gray-500 truncate">새 유심이 꼭 필요한가요?</li>
-              <li className="text-xs text-gray-500 truncate">단말기 불량 시 교환 환불</li>
-            </ul>
-          </div>
-        </div>
 
-        {/* Retail Price Info */}
-        <div className="bg-gray-50 rounded-xl p-4 text-center mb-4">
-          <p className="text-xs text-gray-400">출고가 기준</p>
-          <p className="text-lg font-bold">{formatPrice(retailPrice)}원</p>
-          <p className="text-xs text-primary font-medium mt-1">
-            최대 {formatPrice(subsidyTotal > commitmentTotal ? subsidyTotal : commitmentTotal)}원 할인
-          </p>
+          {/* Retail Price Info - mobile */}
+          <div className="lg:hidden bg-gray-50 rounded-xl p-4 text-center mb-4">
+            <p className="text-xs text-gray-400">출고가 기준</p>
+            <p className="text-lg font-bold">{formatPrice(retailPrice)}원</p>
+            <p className="text-xs text-primary font-medium mt-1">
+              최대 {formatPrice(subsidyTotal > commitmentTotal ? subsidyTotal : commitmentTotal)}원 할인
+            </p>
+          </div>
         </div>
       </div>
 
-      <StickyBottomBar result={priceResult} phoneId={phone.id} />
+      {/* Sticky Bottom Bar - mobile only */}
+      <div className="lg:hidden">
+        <StickyBottomBar result={priceResult} phoneId={phone.id} />
+      </div>
     </div>
   )
 }
