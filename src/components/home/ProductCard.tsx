@@ -7,9 +7,10 @@ import { formatPrice } from '@/utils/formatters'
 interface Props {
   phone: Phone
   carrierId?: CarrierId
+  compact?: boolean
 }
 
-export default function ProductCard({ phone, carrierId = 'LGU' }: Props) {
+export default function ProductCard({ phone, carrierId = 'LGU', compact = false }: Props) {
   const retailPrice = phone.storageOptions[0].retailPrice
   const bestSubsidy = getBestSubsidyForPhone(phone.id, carrierId)
   const defaultPlan = getDefaultPlanForCarrier(carrierId)
@@ -22,13 +23,16 @@ export default function ProductCard({ phone, carrierId = 'LGU' }: Props) {
   return (
     <Link
       to={`/product/${phone.id}?carrier=${carrierId}`}
-      className="block bg-white rounded-2xl border border-gray-100 overflow-hidden hover:shadow-lg transition-shadow"
+      className="block bg-white rounded-2xl border border-gray-100 overflow-hidden hover:shadow-lg transition-all group"
     >
-      <div className="bg-gradient-to-br from-gray-50 to-gray-100 h-40 flex items-center justify-center relative">
-        <div className="w-16 h-28 bg-gray-200 rounded-2xl border-2 border-gray-300 flex items-center justify-center">
-          <div className="w-12 h-[88px] bg-gray-100 rounded-xl" />
+      {/* Image area */}
+      <div className={`bg-gradient-to-br from-gray-50 to-gray-100 flex items-center justify-center relative ${compact ? 'h-32' : 'h-40'}`}>
+        <div className={`bg-gray-200 rounded-2xl border-2 border-gray-300 flex items-center justify-center ${compact ? 'w-12 h-20' : 'w-14 h-24'}`}>
+          <div className={`bg-gray-100 rounded-xl ${compact ? 'w-9 h-16' : 'w-10 h-[76px]'}`} />
         </div>
-        <div className="absolute top-2 left-2 flex gap-1">
+
+        {/* Badges */}
+        <div className="absolute top-2 left-2 flex flex-wrap gap-1">
           {phone.badges.map((badge) => (
             <span
               key={badge}
@@ -37,23 +41,37 @@ export default function ProductCard({ phone, carrierId = 'LGU' }: Props) {
                   ? 'bg-red-500 text-white'
                   : badge === 'NEW'
                     ? 'bg-blue-500 text-white'
-                    : 'bg-gray-500 text-white'
+                    : 'bg-gray-600 text-white'
               }`}
             >
               {badge}
             </span>
           ))}
         </div>
+
+        {/* Promo text */}
+        <div className="absolute bottom-2 left-2 right-2">
+          <p className="text-[10px] text-gray-400 truncate">{phone.promotionText}</p>
+        </div>
       </div>
+
+      {/* Info area */}
       <div className="p-3">
-        <h3 className="text-sm font-bold text-secondary truncate">{phone.name}</h3>
+        <h3 className={`font-bold text-secondary truncate group-hover:text-primary transition-colors ${compact ? 'text-xs' : 'text-sm'}`}>
+          {phone.name}
+        </h3>
         <p className="text-[10px] text-gray-400 mt-0.5">{defaultPlan.name} 기준</p>
-        <div className="mt-2">
-          <p className="text-[11px] text-gray-400">
-            출고가 <span className="line-through">{formatPrice(retailPrice)}원</span>
-          </p>
-          <p className="text-[11px] text-primary font-medium">{formatPrice(totalDiscount)}원 할인</p>
-          <p className="text-base font-bold text-secondary mt-0.5">
+
+        <div className="mt-2 space-y-0.5">
+          <div className="flex items-baseline gap-1">
+            <span className="text-[10px] text-gray-400">출고가</span>
+            <span className="text-[11px] text-gray-400 line-through">{formatPrice(retailPrice)}원</span>
+          </div>
+          <div className="flex items-baseline gap-1">
+            <span className="text-[11px] text-primary font-semibold">{formatPrice(totalDiscount)}원</span>
+            <span className="text-[10px] text-primary">할인</span>
+          </div>
+          <p className="text-sm font-bold text-secondary pt-0.5">
             판매가 <span className="text-primary">{formatPrice(salePrice)}원</span>
           </p>
         </div>
